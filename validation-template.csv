@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (reset=0 enable=1 input_a=1 input_b=1 synthetic case T08 at 76 ns),1,1,PASS,10 ns clock RTL simulation confirmed output_y=1 after 75 ns posedge clk without physical signoff (simulation-report.md and simulation-log.txt)
+T02,Missing or empty input (reset=0 enable=1 input_a= input_b=1 synthetic),FLAG_MISSING_INPUT,FLAG_MISSING_INPUT,PASS,Empty input_a in CSV is flagged before driving testbench timing vectors rather than silently replaced with 0
+T03,Constraint violation (reset=2 enable=1 input_a=1 input_b=1 synthetic),FLAG_INVALID_DOMAIN,FLAG_INVALID_DOMAIN,PASS,Value reset=2 violates single-bit binary domain {0 1} for input wire reset and is rejected
